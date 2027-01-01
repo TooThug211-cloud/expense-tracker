@@ -1,0 +1,128 @@
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        
+    }
+body{
+   
+}
+.container{
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba (0, 0, 0.08);
+
+} 
+h1 {
+    text-align:  center;
+    margin-bottom: 25px;
+    color: #1e293b;
+
+}
+#totalbalance{
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+
+}
+.summary-details{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+#totalincome,
+#totalexpenses{
+    background: grey;
+    padding: 15px;
+    border-radius: 8px;
+    flex: 1;
+    font-size: bold;
+    font-weight: bold;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+}
+label{
+    font-weight: bold;
+
+}
+input,
+select{
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    outline: none;
+}
+button{
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1d4ed8;
+}
+.history{
+    margin-top: 10px;
+}
+#transactiontype{
+    
+    font-weight: bold;
+    font-size: bold;
+
+}
+
+
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" >
+    <title>Document</title>
+</head>
+<body>
+    <form id="TransactionForm">
+        <h3>MY EXPENSE TRACKER
+    </h3>
+    <P id="totalbalance">Total Balance: #0 </P>
+    <div>
+        <section id="totalincome">Total Income: #0</section>
+        <section id="totalexpenses">Total Expense: #0</section>
+    </div>
+    <div>
+        <label for="Transaction Name" placeholder="Transaction name">Transaction Name</label>
+        <input type="text" id="transactionname" placeholder="e.g Salary">
+        <label for="Transaction Amount">Transaction Amount</label>
+        <input type="number" id="transactionamount" placeholder="Enter amount">
+    </div>
+    <label for="transactiontype">Transaction Type</label>
+    <select  id="transactiontype">
+        <option value="" selected disabled>Select Transaction Type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expenses</option>
+    </select>
+    <button type="submit">Add Transaction</button>
+    
+    </form>
+    <section class="history">
+        <h3>Transaction History</h3>
+        <div id="transactionlist"></div>
+    </section>
+
+    <script src="./tracker.js"></script>
+</body>
+</html>
